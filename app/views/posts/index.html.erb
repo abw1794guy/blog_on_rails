@@ -1,0 +1,27 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "部落格文章" %>
+
+<div class="container py-5">
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-8 text-center">
+      <h1 class="display-4 mb-3">部落格文章</h1>
+      <p class="lead">歡迎閱讀本站最新文章！</p>
+    </div>
+  </div>
+  <div class="row">
+    <% @posts.each do |post| %>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title"><%= post.title %></h5>
+            <div class="card-text mb-3">
+              <%= truncate(strip_tags(post.content.to_s), length: 100) %>
+            </div>
+            <%= link_to "閱讀全文", post_path(post), class: "btn btn-outline-primary btn-sm" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

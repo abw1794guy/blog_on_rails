@@ -1,0 +1,7 @@
+<% content_for :title, "編輯文章" %>
+
+<div class="container">
+  <h1>編輯文章</h1>
+  <%= render "form", post: @post %>
+  <%= link_to "返回列表", admin_posts_path, class: "btn btn-secondary mt-3" %>
+</div>
